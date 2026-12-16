@@ -78,6 +78,34 @@ public:
         return false;
     }
 
+    
+// Update cash balance using ATM ID
+bool updateCashBalance(int id, double newBalance)
+{
+    Node* current = head;
+
+    while (current != nullptr)
+    {
+        if (current->data.atm_id == id)
+        {
+            current->data.cash_balance = newBalance;
+
+            if (newBalance < 5000)
+                current->data.status = "Refill_Required";
+            else if (newBalance < 15000)
+                current->data.status = "Low_Cash";
+            else
+                current->data.status = "Active";
+
+            return true;
+        }
+
+        current = current->next;
+    }
+
+    return false;
+}
+
     // Delete a record by ID
     bool deleteRecord(int id)
     {

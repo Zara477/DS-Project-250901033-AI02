@@ -84,6 +84,31 @@ public:
         return false;
     }
 
+    
+bool updateCashBalance(int id, double newBalance)
+{
+    int index = hashFunction(id);
+
+    for (ATMRecord& record : table[index])
+    {
+        if (record.atm_id == id)
+        {
+            record.cash_balance = newBalance;
+
+            if (newBalance < 5000)
+                record.status = "Refill_Required";
+            else if (newBalance < 15000)
+                record.status = "Low_Cash";
+            else
+                record.status = "Active";
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
     void display() const
     {
         cout << "\nHASH TABLE RECORDS\n";

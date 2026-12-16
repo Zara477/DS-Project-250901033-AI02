@@ -184,6 +184,26 @@ public:
         return true;
     }
 
+    
+bool updateCashBalance(int id, double newBalance)
+{
+    Node* found = searchNode(root, id);
+
+    if (found == nullptr)
+        return false;
+
+    found->data.cash_balance = newBalance;
+
+    if (newBalance < 5000)
+        found->data.status = "Refill_Required";
+    else if (newBalance < 15000)
+        found->data.status = "Low_Cash";
+    else
+        found->data.status = "Active";
+
+    return true;
+}
+
     void displayInOrder() const
     {
         if (root == nullptr)

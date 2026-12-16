@@ -107,6 +107,12 @@ public:
         return true;
     }
 
+    
+void clear()
+{
+    heap.clear();
+}
+
     // Display refill priority order
     void display() const
     {

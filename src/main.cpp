@@ -1,4 +1,5 @@
 #include "Benchmark.h"
+#include "CashDispatch.h"
 #include <iostream>
 #include <vector>
 
@@ -19,6 +20,7 @@ int main()
     MaxHeap refillHeap;
     HashTable atmHash;
     AVLTree atmTree;
+    CashDispatch dispatcher;
 
     cout << "====================================\n";
     cout << "     ATM CASH DISPATCH TRACKER\n";
@@ -63,7 +65,8 @@ int main()
         cout << "4. Refill Priority Queue (Max Heap)\n";
         cout << "5. Display ATM Records (Linked List)\n";
         cout << "6. Performance Statistics\n";
-        cout << "7. Exit\n";
+        cout << "7. Cash Refill and Dispatch\n";
+        cout << "8. Exit\n";
 
         cout << "\nEnter your choice: ";
 
@@ -152,15 +155,53 @@ int main()
     runBenchmarks(records, atmList, atmHash, atmTree);
 }
         else if (choice == 7)
-        {
-            cout << "\nThank you for using ATM Tracker!\n";
-        }
-        else
-        {
-            cout << "\nInvalid choice. Try again.\n";
-        }
+{
+    int id;
+    double amount;
+    bool found = false;
 
-    } while (choice != 7);
+    cout << "Enter ATM ID: ";
+    cin >> id;
+
+    cout << "Enter dispatch amount: ";
+    cin >> amount;
+
+    for (ATMRecord& atm : records)
+    {
+        if (atm.atm_id == id)
+        {
+            if (dispatcher.refillATM(atm, amount))
+            {
+                atmList.updateCashBalance(id, atm.cash_balance);
+                atmHash.updateCashBalance(id, atm.cash_balance);
+                atmTree.updateCashBalance(id, atm.cash_balance);
+
+                refillHeap.clear();
+
+                for (const ATMRecord& record : records)
+                {
+                    if (record.status == "Refill_Required" ||
+                        record.status == "Low_Cash")
+                    {
+                        refillHeap.insert(record);
+                    }
+                }
+            }
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found)
+        cout << "ATM not found!\n";
+}
+else if (choice == 8)
+{
+    cout << "Thank you for using ATM Tracker!\n";
+}
+
+    } while (choice != 8);
 
     return 0;
 }
