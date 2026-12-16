@@ -3,38 +3,52 @@
 
 ## Project Overview
 
-A C++ Data Structures project designed to
-monitor ATM cash balances, manage transaction
-records, and prioritize ATM cash refilling.
+A C++ Data Structures and Algorithms project
+for ATM cash monitoring, refill prioritization,
+and ATM record management.
 
 ## Technologies
 
 - C++
-- GCC Compiler
-- CSV Dataset
+- GCC
 - Git and GitHub
+- CSV Dataset
 
-## Data Structures
+## Implemented Data Structures
 
 1. Doubly Linked List
 2. Binary Max-Heap
-3. Hash Table
+3. Hash Table using Separate Chaining
 4. AVL Tree
 
-## Project Modules
+## Main Features
 
-- ATM Monitoring
-- Transaction History
-- Refill Management
-- ATM Search
-- Performance Analysis
+- ATM record management
+- ATM searching
+- Cash refill prioritization
+- Sorted ATM records
+- CSV dataset loading
+- Performance analysis preparation
 
 ## Dataset
 
-The project uses synthetic ATM records
-stored in CSV format.
+Synthetic dataset target: 100,000 records.
 
-Target dataset size: 100,000 records.
+CSV fields:
+
+- ATM ID
+- Branch Zone
+- Cash Balance
+- Transaction Amount
+- Status
+
+## Project Structure
+
+- src: C++ source and header files
+- data: Dataset files
+- data_scripts: Dataset generator
+- benchmarks: Performance results
+- report: Project documentation
 
 ## Project Status
 
