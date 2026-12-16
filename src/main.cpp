@@ -1,4 +1,4 @@
-
+#include "Benchmark.h"
 #include <iostream>
 #include <vector>
 
@@ -35,12 +35,19 @@ int main()
 
     // Insert records into all four data structures
     for (const ATMRecord& atm : records)
+{
+    atmList.insertEnd(atm);
+
+    // Only ATMs requiring attention enter the refill queue
+    if (atm.status == "Refill_Required" ||
+        atm.status == "Low_Cash")
     {
-        atmList.insertEnd(atm);
         refillHeap.insert(atm);
-        atmHash.insert(atm);
-        atmTree.insert(atm);
     }
+
+    atmHash.insert(atm);
+    atmTree.insert(atm);
+}
 
     cout << "\nAll data structures initialized!\n";
     cout << "Total records: " << records.size() << endl;
@@ -141,20 +148,9 @@ int main()
             atmList.display();
         }
         else if (choice == 6)
-        {
-            cout << "\n====== PERFORMANCE STATISTICS ======\n";
-
-            cout << "Linked List records: "
-                 << atmList.size() << endl;
-
-            cout << "Heap records: "
-                 << refillHeap.size() << endl;
-
-            cout << "Hash Table records: "
-                 << atmHash.size() << endl;
-
-            cout << "AVL Tree loaded successfully.\n";
-        }
+{
+    runBenchmarks(records, atmList, atmHash, atmTree);
+}
         else if (choice == 7)
         {
             cout << "\nThank you for using ATM Tracker!\n";
