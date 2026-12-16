@@ -1,0 +1,14 @@
+
+# Compiled programs
+*.exe
+*.o
+*.s
+
+# Temporary files
+*.tmp
+
+# VS Code workspace settings
+.vscode/
+
+# Build files
+build/
