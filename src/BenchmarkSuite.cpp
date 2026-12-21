@@ -1,4 +1,7 @@
-
+#define NOMINMAX
+#include <windows.h>
+#include <psapi.h>
+#include <algorithm>
 #include "ATMRecord.h"
 #include "DoublyLinkedList.h"
 #include "HashTable.h"
@@ -11,9 +14,19 @@
 #include <string>
 #include <chrono>
 
-
-using namespace std;
 using namespace chrono;
+
+using std::string;
+using std::vector;
+using std::cout;
+using std::endl;
+using std::ifstream;
+using std::ofstream;
+using std::stringstream;
+using std::getline;
+using std::stoi;
+using std::stod;
+using std::max;
 
 struct BenchmarkResult
 {
@@ -29,7 +42,17 @@ struct BenchmarkResult
 // Read current process working-set memory
 long long getMemoryKB()
 {
-    return 0;
+    PROCESS_MEMORY_COUNTERS pmc;
+
+    if (GetProcessMemoryInfo(
+        GetCurrentProcess(),
+        &pmc,
+        sizeof(pmc)))
+    {
+        return pmc.WorkingSetSize / 1024;
+    }
+
+    return -1;
 }
 
 // Load ATM records from CSV

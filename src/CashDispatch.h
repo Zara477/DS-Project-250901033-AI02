@@ -1,4 +1,4 @@
-
+#include <cmath>
 #ifndef CASH_DISPATCH_H
 #define CASH_DISPATCH_H
 
@@ -12,7 +12,7 @@ public:
 
     bool refillATM(ATMRecord& atm, double amount)
     {
-        if (amount <= 0)
+        if (!isfinite(amount) || amount <= 0)
         {
             cout << "Invalid dispatch amount.\n";
             return false;

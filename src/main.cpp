@@ -77,11 +77,27 @@ int main()
         }
 
         if (choice == 1)
-        {
-            cout << "\nTotal ATM records: "
-                 << atmList.size() << endl;
+{
+    int active = 0;
+    int lowCash = 0;
+    int refillRequired = 0;
 
-        }
+    for (const ATMRecord& atm : records)
+    {
+        if (atm.status == "Active")
+            active++;
+        else if (atm.status == "Low_Cash")
+            lowCash++;
+        else if (atm.status == "Refill_Required")
+            refillRequired++;
+    }
+
+    cout << "\n========== ATM MONITORING ==========\n";
+    cout << "Total ATMs: " << records.size() << endl;
+    cout << "Active ATMs: " << active << endl;
+    cout << "Low Cash ATMs: " << lowCash << endl;
+    cout << "Refill Required: " << refillRequired << endl;
+}
         else if (choice == 2)
         {
             int id;
@@ -126,24 +142,26 @@ int main()
         }
         else if (choice == 4)
         {
-            ATMRecord highestPriority;
 
-            if (refillHeap.peek(highestPriority))
-            {
-                cout << "\nHIGHEST REFILL PRIORITY\n";
-                cout << "ATM ID: "
-                     << highestPriority.atm_id << endl;
-                cout << "Cash Balance: "
-                     << highestPriority.cash_balance << endl;
-                cout << "Zone: "
-                     << highestPriority.branch_zone << endl;
-                cout << "Status: "
-                     << highestPriority.status << endl;
-            }
-            else
-            {
-                cout << "Refill queue is empty.\n";
-            }
+    ATMRecord highestPriority;
+
+    cout << "\n========== REFILL PRIORITY QUEUE ==========\n";
+
+    if (refillHeap.peek(highestPriority))
+    {
+        cout << "Highest Priority ATM:\n";
+        cout << "ATM ID: " << highestPriority.atm_id << endl;
+        cout << "Cash Balance: " << highestPriority.cash_balance << endl;
+        cout << "Zone: " << highestPriority.branch_zone << endl;
+        cout << "Status: " << highestPriority.status << endl;
+
+        cout << "\nTotal ATMs in Queue: "
+             << refillHeap.size() << endl;
+    }
+    else
+    {
+        cout << "Refill queue is empty.\n";
+    }
         }
         else if (choice == 5)
         {
@@ -186,6 +204,10 @@ int main()
                         refillHeap.insert(record);
                     }
                 }
+                if (saveATMData("data/atm_data.csv", records))
+{
+    cout << "Dataset updated successfully!" << endl;
+}
             }
 
             found = true;
