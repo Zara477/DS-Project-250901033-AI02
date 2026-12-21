@@ -1,14 +1,20 @@
-
-# Compiled programs
+# Compiled programs and object files
 *.exe
 *.o
 *.s
 
+# Python cache files
+__pycache__/
+*.pyc
+
 # Temporary files
 *.tmp
 
-# VS Code workspace settings
+# IDE settings
 .vscode/
 
-# Build files
+# Build folders
 build/
+
+# Large raw datasets (over 50 MB should not be committed)
+# Review large datasets manually before adding them.

@@ -1,79 +1,64 @@
-
-# ATM Cash & Denomination Dispatch Tracker
+# ATM Cash Dispatch Tracker
 
 ## Project Overview
+The ATM Cash Dispatch Tracker is a C++ application designed to monitor ATM cash balances, manage ATM records, prioritize cash refills, and track cash dispatch operations.
 
-A C++ Data Structures and Algorithms project
-for ATM cash monitoring, refill prioritization,
-and ATM record management.
+## Problem Statement
+ATM operators need an efficient way to monitor cash levels across multiple ATMs, identify machines requiring refills, and prioritize cash dispatches. This project uses different data structures to manage ATM records and support these operations.
 
-## Technologies
+## Features
+1. **ATM Monitoring:** Displays total ATMs and counts of Active, Low Cash, and Refill Required ATMs.
+2. **Doubly Linked List:** Stores and manages ATM records.
+3. **Hash Table:** Supports ATM record searching using ATM IDs.
+4. **AVL Tree:** Provides balanced searching using ATM IDs.
+5. **Max Heap:** Prioritizes ATMs for cash refills based on cash balance.
+6. **Cash Refill and Dispatch:** Updates ATM balances and statuses.
+7. **Data Persistence:** Saves updated ATM records to a CSV file.
+8. **Performance Benchmarking:** Compares searching performance across data structures.
 
+## Technologies Used
 - C++
-- GCC
-- Git and GitHub
-- CSV Dataset
-
-## Implemented Data Structures
-
-1. Doubly Linked List
-2. Binary Max-Heap
-3. Hash Table using Separate Chaining
-4. AVL Tree
-
-## Main Features
-
-- ATM record management
-- ATM searching
-- Cash refill prioritization
-- Sorted ATM records
-- CSV dataset loading
-- Performance analysis preparation
-
-## Dataset
-
-Synthetic dataset target: 100,000 records.
-
-CSV fields:
-
-- ATM ID
-- Branch Zone
-- Cash Balance
-- Transaction Amount
-- Status
+- GCC Compiler
+- CSV File Handling
+- Data Structures and Algorithms
 
 ## Project Structure
+- `src/` - Source code and data structures.
+- `data/` - ATM dataset.
+- `data_scripts/` - Dataset generation program.
+- `benchmarks/` - Benchmark results.
+- `report/` - Project documentation.
+- `screenshots/` - Project screenshots.
+- `scripts/` - Build script.
 
-- src: C++ source and header files
-- data: Dataset files
-- data_scripts: Dataset generator
-- benchmarks: Performance results
-- report: Project documentation
+## How to Compile and Run
 
-## Project Status
-Under Development.
+Compile:
+```bash
+g++ src/main.cpp -o ATM_System.exe
+```
 
+Run:
+```powershell
+.\ATM_System.exe
+```
 
-## Performance Benchmarking
+## Dataset
+The project uses a generated dataset containing 100,000 ATM records stored in `data/atm_data.csv`.
 
-The project compares searching performance using:
+## Data Persistence
+ATM balance updates are saved to the CSV file and remain available after restarting the program.
 
-- Doubly Linked List
-- Hash Table
-- AVL Tree
+## Performance Benchmark Results
 
-The benchmarking module measures execution time
-for repeated ATM searches.
+The project compares three data structures using 100,000 ATM records and 10,000 search repetitions per structure.
 
-## ATM Refill Prioritization
+| Data Structure | Execution Time |
+|---|---:|
+| Doubly Linked List | 13,161,816 microseconds |
+| Hash Table | 1,645 microseconds |
+| AVL Tree | 788 microseconds |
 
-A Binary Max-Heap is used as a priority queue.
+All 30,000 searches completed successfully.
 
-ATMs with the lowest cash balance receive
-the highest refill priority.
-
-## Dataset Generation
-
-A C++ program generates 100,000 synthetic ATM
-records using a reproducible random seed.
-
+*These are the results of the recorded benchmark run; performance may vary across systems and test conditions.*
