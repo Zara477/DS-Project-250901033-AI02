@@ -1,0 +1,28 @@
+# ATM CASH DISPATCH TRACKER
+## Performance Benchmark Results
+
+**Dataset Size:** 100,000 ATM records
+
+**Search ID:** 100000
+
+**Search Repetitions:** 10,000 per data structure
+
+### Benchmark Results
+
+| Data Structure | Execution Time |
+|---|---:|
+| Doubly Linked List | 13,161,816 microseconds |
+| Hash Table | 1,645 microseconds |
+| AVL Tree | 788 microseconds |
+
+### Verification
+- Total successful searches: 30,000
+- Verification checksum: 3,000,000,000
+- Benchmark status: Completed successfully
+
+### Analysis
+The Doubly Linked List required more time because it performs sequential searching. The Hash Table and AVL Tree provided significantly faster search performance in this test.
+
+The AVL Tree achieved the lowest measured search time in this particular run.
+
+**Note:** Execution times depend on the computer, compiler, and dataset. These results represent one benchmark run.
